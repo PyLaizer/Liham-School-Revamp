@@ -3,6 +3,7 @@ import type { ContactInfo, NavItem, SchoolPartner } from "@/types";
 export const SITE_INFO = {
   name: "Liham Schools",
   foundedYear: 1988,
+  copyrightYear: 2026,
   foundedDate: "Monday, 11th January 1988",
   founder: "Mrs. Tokunbo Johnson",
   motto: "The happiness of those we serve is the foundation of our progress",
