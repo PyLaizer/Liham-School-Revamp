@@ -59,7 +59,11 @@ export function PageBanner({
                       ) : (
                         <span
                           aria-current={isLast ? "page" : undefined}
-                          className="font-semibold text-gold"
+                          className={
+                            isLast
+                              ? "font-semibold text-gold"
+                              : "text-white/75"
+                          }
                         >
                           {crumb.label}
                         </span>
