@@ -2,6 +2,7 @@ export interface HighlightStat {
   id: string;
   sublabel: string;
   icon: "award" | "graduation-cap" | "users" | "shield-check";
+  accent: "red" | "gold" | "sky";
   numericTarget?: number;
   suffix?: string;
   staticValue?: string;
@@ -16,7 +17,7 @@ export interface SchoolDivision {
   ctaLabel: string;
   placeholderLabel: string;
   icon: "book-open" | "graduation-cap";
-  surfaceVariant: "navy" | "warm";
+  surfaceVariant: "gold" | "sky";
 }
 
 export interface AdvantagePillar {
@@ -24,18 +25,20 @@ export interface AdvantagePillar {
   title: string;
   description: string;
   icon: "book-open-check" | "compass" | "flask-conical" | "handshake";
+  accent: "red" | "gold" | "sky";
 }
 
 export interface GalleryPreviewItem {
   id: string;
   title: string;
   icon: "microscope" | "flag" | "trophy" | "monitor" | "utensils" | "bus";
-  tone: "navy" | "warm";
+  tone: "sky" | "red-solid" | "gold-card" | "white-sky" | "gold-soft" | "red-gradient";
 }
 
 export const HERO_CONTENT = {
   eyebrow: "Est. January 11, 1988 • Yaba, Lagos",
-  title: "Academic Excellence & Moral Foundation Since 1988",
+  titlePrefix: "Academic Excellence & Moral Foundation ",
+  titleHighlight: "Since 1988",
   subtitle:
     "Raising confident, well-rounded learners from Nursery and Primary through High School with sound character, integrity, and purposeful leadership.",
   placeholderEyebrow: "Campus Hero Photo Placeholder • 16:10",
@@ -49,18 +52,21 @@ export const HIGHLIGHT_STATS: HighlightStat[] = [
     suffix: "+ Years",
     sublabel: "Heritage of Excellence (Since 1988)",
     icon: "award",
+    accent: "red",
   },
   {
     id: "journey",
     staticValue: "Crèche – SSS 3",
     sublabel: "Complete Academic Journey",
     icon: "graduation-cap",
+    accent: "gold",
   },
   {
     id: "coed",
     staticValue: "Co-Educational",
     sublabel: "Inclusive Learning Community",
     icon: "users",
+    accent: "sky",
   },
   {
     id: "educators",
@@ -68,6 +74,7 @@ export const HIGHLIGHT_STATS: HighlightStat[] = [
     suffix: "% Dedicated",
     sublabel: "Qualified & Caring Educators",
     icon: "shield-check",
+    accent: "red",
   },
 ];
 
@@ -82,7 +89,7 @@ export const SCHOOL_DIVISIONS: SchoolDivision[] = [
     ctaLabel: "Explore Nursery & Primary",
     placeholderLabel: "Nursery & Primary Campus Photo",
     icon: "book-open",
-    surfaceVariant: "navy",
+    surfaceVariant: "gold",
   },
   {
     id: "high-school",
@@ -94,7 +101,7 @@ export const SCHOOL_DIVISIONS: SchoolDivision[] = [
     ctaLabel: "Explore High School",
     placeholderLabel: "High School Science & Classroom Photo",
     icon: "graduation-cap",
-    surfaceVariant: "warm",
+    surfaceVariant: "sky",
   },
 ];
 
@@ -116,6 +123,7 @@ export const ADVANTAGE_PILLARS: AdvantagePillar[] = [
     description:
       "Students learn to think critically, organize their study habits, and tackle assessments independently.",
     icon: "book-open-check",
+    accent: "red",
   },
   {
     id: "character",
@@ -123,6 +131,7 @@ export const ADVANTAGE_PILLARS: AdvantagePillar[] = [
     description:
       "Respect, honesty, and civic responsibility are woven into daily assemblies, mentorship, and campus life.",
     icon: "compass",
+    accent: "gold",
   },
   {
     id: "practical-theory",
@@ -130,6 +139,7 @@ export const ADVANTAGE_PILLARS: AdvantagePillar[] = [
     description:
       "Dedicated science laboratories, ICT rooms, and vocational studios turn classroom theory into real capability.",
     icon: "flask-conical",
+    accent: "sky",
   },
   {
     id: "partnership",
@@ -137,6 +147,7 @@ export const ADVANTAGE_PILLARS: AdvantagePillar[] = [
     description:
       "Open communication, termly reviews, and accessible school leadership keep parents closely involved.",
     icon: "handshake",
+    accent: "red",
   },
 ];
 
@@ -145,36 +156,36 @@ export const GALLERY_PREVIEW_ITEMS: GalleryPreviewItem[] = [
     id: "science-lab",
     title: "Science Lab Practicals",
     icon: "microscope",
-    tone: "navy",
+    tone: "sky",
   },
   {
     id: "cultural-day",
     title: "Cultural & Independence Day",
     icon: "flag",
-    tone: "warm",
+    tone: "red-solid",
   },
   {
     id: "inter-house-sports",
     title: "Inter-House Sports",
     icon: "trophy",
-    tone: "navy",
+    tone: "gold-card",
   },
   {
     id: "computer-room",
     title: "Computer Room",
     icon: "monitor",
-    tone: "warm",
+    tone: "white-sky",
   },
   {
     id: "catering-practicals",
     title: "Catering Practicals",
     icon: "utensils",
-    tone: "navy",
+    tone: "gold-soft",
   },
   {
     id: "school-excursions",
     title: "School Excursions",
     icon: "bus",
-    tone: "warm",
+    tone: "red-gradient",
   },
 ];

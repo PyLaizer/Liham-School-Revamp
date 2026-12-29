@@ -106,7 +106,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b border-border-subtle bg-background/95 backdrop-blur-md transition-shadow duration-200 ${
+        className={`sticky top-0 z-40 border-b-2 border-sunlit-gold/40 bg-background/95 backdrop-blur-md transition-shadow duration-200 ${
           isScrolled ? "shadow-md" : "shadow-none"
         }`}
       >
@@ -116,12 +116,12 @@ export function Header() {
             href="/"
             className="group flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
           >
-            <SchoolCrest className="h-10 w-9 transition-transform duration-150 group-hover:scale-105 lg:h-11 lg:w-10" />
+            <SchoolCrest className="h-10 w-9 transition-transform duration-150 motion-safe:group-hover:scale-105 lg:h-11 lg:w-10" />
             <div className="flex flex-col">
               <span className="font-serif text-base font-bold leading-none tracking-tight text-navy uppercase sm:text-xl">
                 {SITE_INFO.name}
               </span>
-              <span className="mt-1 text-[10px] font-semibold tracking-wider text-muted uppercase sm:text-[11px]">
+              <span className="mt-1 text-[10px] font-semibold tracking-wider text-heritage-red uppercase sm:text-[11px]">
                 Est. {SITE_INFO.foundedYear} • Yaba, Lagos
               </span>
             </div>
@@ -160,21 +160,21 @@ export function Header() {
                       onClick={() => setIsAcademicsOpen((prev) => !prev)}
                       className={`relative inline-flex items-center gap-1 rounded py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 ${
                         active
-                          ? "text-crimson"
-                          : "text-foreground hover:text-navy"
+                          ? "text-heritage-red"
+                          : "text-foreground hover:text-heritage-red"
                       }`}
                     >
                       <span>{item.label}</span>
                       <ChevronDown
                         aria-hidden="true"
                         className={`h-4 w-4 transition-transform duration-150 ${
-                          isAcademicsOpen ? "rotate-180 text-crimson" : ""
+                          isAcademicsOpen ? "rotate-180 text-heritage-red" : ""
                         }`}
                       />
                       {active && (
                         <motion.span
                           layoutId="desktop-nav-active"
-                          className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-crimson"
+                          className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-heritage-red"
                           transition={{
                             type: "spring",
                             stiffness: 420,
@@ -194,10 +194,11 @@ export function Header() {
                           transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
                           className="absolute left-0 top-full z-50 w-80 pt-2"
                         >
-                          <div className="rounded-xl border border-border-subtle bg-background p-2 shadow-lg">
+                          <div className="rounded-xl border border-border-warm bg-background p-2 shadow-lg">
                             {item.children.map((child, idx) => {
                               const childActive = pathname === child.href;
-                              const Icon = idx === 0 ? BookOpen : GraduationCap;
+                              const isNurseryPrimary = idx === 0;
+                              const Icon = isNurseryPrimary ? BookOpen : GraduationCap;
                               return (
                                 <Link
                                   key={child.href}
@@ -205,26 +206,36 @@ export function Header() {
                                   aria-current={childActive ? "page" : undefined}
                                   onClick={() => setIsAcademicsOpen(false)}
                                   className={`flex items-start gap-3 rounded-lg p-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy ${
-                                    childActive
-                                      ? "bg-surface-warm"
-                                      : "hover:bg-surface-warm"
+                                    isNurseryPrimary
+                                      ? childActive
+                                        ? "bg-sunlit-gold-soft"
+                                        : "hover:bg-sunlit-gold-soft"
+                                      : childActive
+                                        ? "bg-royal-sky-soft"
+                                        : "hover:bg-royal-sky-soft"
                                   }`}
                                 >
-                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gold-soft text-navy">
+                                  <span
+                                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                                      isNurseryPrimary
+                                        ? "bg-sunlit-gold-soft text-sunlit-gold-rich"
+                                        : "bg-royal-sky-soft text-royal-sky"
+                                    }`}
+                                  >
                                     <Icon className="h-4 w-4" aria-hidden="true" />
                                   </span>
                                   <span className="flex flex-col">
                                     <span
                                       className={`text-sm font-semibold ${
                                         childActive
-                                          ? "text-crimson"
+                                          ? "text-heritage-red"
                                           : "text-navy"
                                       }`}
                                     >
                                       {child.label}
                                     </span>
                                     {child.description && (
-                                      <span className="mt-0.5 text-xs leading-snug text-muted">
+                                      <span className="mt-0.5 text-xs leading-snug text-foreground">
                                         {child.description}
                                       </span>
                                     )}
@@ -246,14 +257,14 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={`relative rounded py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 ${
-                    active ? "text-crimson" : "text-foreground hover:text-navy"
+                    active ? "text-heritage-red" : "text-foreground hover:text-heritage-red"
                   }`}
                 >
                   <span>{item.label}</span>
                   {active && (
                     <motion.span
                       layoutId="desktop-nav-active"
-                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-crimson"
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-heritage-red"
                       transition={{
                         type: "spring",
                         stiffness: 420,
@@ -275,7 +286,7 @@ export function Header() {
             >
               <Link
                 href="/admissions#apply"
-                className="inline-flex items-center justify-center rounded-lg bg-crimson px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-crimson-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center rounded-lg bg-heritage-red px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-heritage-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
               >
                 Apply Now
               </Link>
@@ -366,8 +377,8 @@ export function Header() {
                             }
                             className={`flex items-center justify-between rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy ${
                               active
-                                ? "bg-surface-warm text-crimson"
-                                : "text-navy hover:bg-surface-warm"
+                                ? "bg-sunlit-gold-soft text-heritage-red"
+                                : "text-navy hover:bg-sunlit-gold-soft"
                             }`}
                           >
                             <span>{item.label}</span>
@@ -388,7 +399,7 @@ export function Header() {
                                 transition={{ duration: 0.2 }}
                                 className="overflow-hidden"
                               >
-                                <div className="ml-4 mt-1 flex flex-col gap-1 border-l-2 border-gold py-1 pl-4">
+                                <div className="ml-4 mt-1 flex flex-col gap-1 border-l-2 border-sunlit-gold py-1 pl-4">
                                   {item.children.map((child) => {
                                     const childActive = pathname === child.href;
                                     return (
@@ -403,8 +414,8 @@ export function Header() {
                                         }
                                         className={`rounded-lg px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy ${
                                           childActive
-                                            ? "bg-surface-warm font-semibold text-crimson"
-                                            : "text-foreground hover:bg-surface-warm hover:text-navy"
+                                            ? "bg-sunlit-gold-soft font-semibold text-heritage-red"
+                                            : "text-foreground hover:bg-sunlit-gold-soft hover:text-navy"
                                         }`}
                                       >
                                         {child.label}
@@ -427,8 +438,8 @@ export function Header() {
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy ${
                           active
-                            ? "bg-surface-warm text-crimson"
-                            : "text-foreground hover:bg-surface-warm hover:text-navy"
+                            ? "bg-sunlit-gold-soft text-heritage-red"
+                            : "text-foreground hover:bg-sunlit-gold-soft hover:text-navy"
                         }`}
                       >
                         {item.label}
@@ -441,7 +452,7 @@ export function Header() {
                     <Link
                       href="/admissions#apply"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="inline-flex w-full items-center justify-center rounded-lg bg-crimson px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-crimson-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+                      className="inline-flex w-full items-center justify-center rounded-lg bg-heritage-red px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-heritage-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
                     >
                       Apply Now
                     </Link>
@@ -450,10 +461,10 @@ export function Header() {
               </div>
 
               {/* Bottom Contact Block */}
-              <div className="flex flex-col gap-2.5 border-t border-border-subtle bg-surface-warm p-5 text-xs text-foreground">
+              <div className="flex flex-col gap-2.5 border-t border-border-warm bg-sunlit-ivory p-5 text-xs text-foreground">
                 <div className="flex items-start gap-2">
                   <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-crimson"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-heritage-red"
                     aria-hidden="true"
                   />
                   <span>{CONTACT_INFO.address}</span>
@@ -463,7 +474,7 @@ export function Header() {
                   className="inline-flex items-center gap-2 rounded transition-colors duration-150 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
                 >
                   <Phone
-                    className="h-4 w-4 shrink-0 text-crimson"
+                    className="h-4 w-4 shrink-0 text-heritage-red"
                     aria-hidden="true"
                   />
                   <span>{CONTACT_INFO.primaryPhone}</span>
@@ -473,19 +484,19 @@ export function Header() {
                   className="inline-flex items-center gap-2 rounded transition-colors duration-150 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
                 >
                   <Mail
-                    className="h-4 w-4 shrink-0 text-crimson"
+                    className="h-4 w-4 shrink-0 text-heritage-red"
                     aria-hidden="true"
                   />
                   <span>{CONTACT_INFO.primaryEmail}</span>
                 </a>
-                <div className="mt-1 flex items-center justify-between border-t border-border-subtle/70 pt-2">
+                <div className="mt-1 flex items-center justify-between border-t border-border-warm/70 pt-2">
                   <span className="text-muted">{CONTACT_INFO.officeHours}</span>
                   <a
                     href={CONTACT_INFO.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Liham Schools on Facebook"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle bg-background text-navy transition-colors duration-150 hover:text-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-warm bg-background text-navy transition-colors duration-150 hover:text-heritage-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
                   >
                     <FacebookIcon className="h-4 w-4" />
                   </a>
