@@ -18,6 +18,31 @@
 
   --brand-gold: #d99b26;
   --brand-gold-soft: #fdf6e7;
+
+  /* Stage 8A: Bright Sunlit Gold & Heritage Red Palette */
+  --heritage-red: #c81e2b;
+  --heritage-red-hover: #a31621;
+  --heritage-red-deep: #991b1b;
+  --heritage-red-soft: #fef2f2;
+
+  --sunlit-gold: #f5a623;
+  --sunlit-gold-rich: #d98a00;
+  --sunlit-gold-soft: #fff7e0;
+  --sunlit-gold-warm: #fef1cc;
+  --sunlit-gold-card: #fff3d1;
+  --sunlit-gold-card-end: #fde49e;
+  --sunlit-cream: #fffdf7;
+  --sunlit-ivory: #fffbf2;
+
+  --hero-gold-start: #fef0b8;
+  --hero-gold-mid: #fde084;
+  --hero-gold-end: #f8c446;
+
+  --royal-sky: #1e64b7;
+  --royal-sky-soft: #eaf3fd;
+  --royal-sky-mid: #d6e7fa;
+
+  --border-warm: #ebdcc4;
 }
 
 @theme inline {
@@ -37,6 +62,30 @@
 
   --color-gold: var(--brand-gold);
   --color-gold-soft: var(--brand-gold-soft);
+
+  --color-heritage-red: var(--heritage-red);
+  --color-heritage-red-hover: var(--heritage-red-hover);
+  --color-heritage-red-deep: var(--heritage-red-deep);
+  --color-heritage-red-soft: var(--heritage-red-soft);
+
+  --color-sunlit-gold: var(--sunlit-gold);
+  --color-sunlit-gold-rich: var(--sunlit-gold-rich);
+  --color-sunlit-gold-soft: var(--sunlit-gold-soft);
+  --color-sunlit-gold-warm: var(--sunlit-gold-warm);
+  --color-sunlit-gold-card: var(--sunlit-gold-card);
+  --color-sunlit-gold-card-end: var(--sunlit-gold-card-end);
+  --color-sunlit-cream: var(--sunlit-cream);
+  --color-sunlit-ivory: var(--sunlit-ivory);
+
+  --color-hero-gold-start: var(--hero-gold-start);
+  --color-hero-gold-mid: var(--hero-gold-mid);
+  --color-hero-gold-end: var(--hero-gold-end);
+
+  --color-royal-sky: var(--royal-sky);
+  --color-royal-sky-soft: var(--royal-sky-soft);
+  --color-royal-sky-mid: var(--royal-sky-mid);
+
+  --color-border-warm: var(--border-warm);
 
   /* Typography */
   --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
