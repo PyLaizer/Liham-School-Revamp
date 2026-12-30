@@ -1,27 +1,71 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Building2 } from "lucide-react";
 import { HERO_CONTENT } from "@/data/home";
 import { SITE_INFO } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 
 export function HeroSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section className="relative flex min-h-[560px] items-center overflow-hidden bg-gradient-to-br from-hero-gold-start via-hero-gold-mid to-hero-gold-end text-navy lg:min-h-[600px]">
-      {/* Translucent white & Heritage Red decorative rings */}
-      <div
+      {/* Animated translucent white & Heritage Red ambient rings */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full border-2 border-white/40"
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : {
+                x: [0, -14, 10, 0],
+                y: [0, 16, -8, 0],
+                scale: [1, 1.04, 0.98, 1],
+              }
+        }
+        transition={{
+          duration: 16,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full border-2 border-white/40 will-change-transform"
       />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-20 right-16 h-72 w-72 rounded-full border border-heritage-red/15"
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : {
+                x: [0, 16, -10, 0],
+                y: [0, -14, 10, 0],
+                scale: [1, 0.96, 1.05, 1],
+              }
+        }
+        transition={{
+          duration: 13,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute -bottom-20 right-16 h-72 w-72 rounded-full border border-heritage-red/15 will-change-transform"
       />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute top-12 left-1/3 h-64 w-64 rounded-full bg-white/30 blur-3xl"
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : {
+                x: [0, 12, 0],
+                scale: [1, 1.15, 1],
+                opacity: [0.25, 0.45, 0.25],
+              }
+        }
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute top-12 left-1/3 h-64 w-64 rounded-full bg-white/30 blur-3xl will-change-transform"
       />
 
       <Container className="relative z-10 grid grid-cols-1 items-center gap-10 py-14 pb-20 sm:py-16 sm:pb-24 lg:grid-cols-12 lg:gap-12 lg:py-20 lg:pb-28">
